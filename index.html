@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLNTOOL — Smart Student Productivity Suite</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <meta name="description" content="An all-in-one academic productivity hub for university and college students: Pomodoro Focus Timer, GPA & Target Grade Calculator, and Harvard & APA Citation Helper." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation (Desktop) / Bottom Tab Bar (Mobile) -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img src="logo.jpg" alt="MLNTOOL Logo" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-name">MLNTOOL</span>
+          <span class="brand-sub">Student Suite</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-label="Productivity Modules">
+        <button class="nav-item active" role="tab" aria-selected="true" aria-controls="tab-dashboard" data-tab="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-focus" data-tab="focus">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Focus Hub</span>
+        </button>
+
+        <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-citation" data-tab="citation">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Citations</span>
+        </button>
+
+        <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-tools" data-tab="tools">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>File Tools</span>
+        </button>
+
+        <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-games" data-tab="games">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+            <path d="M6 12h4M8 10v4"></path>
+            <circle cx="15.5" cy="11" r="1"></circle>
+            <circle cx="17.5" cy="13" r="1"></circle>
+          </svg>
+          <span>Break Games</span>
+        </button>
+
+        <button class="nav-item" role="tab" aria-selected="false" aria-controls="tab-it" data-tab="it">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>TechLab</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="storage-note">Saved locally in your browser</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-group">
+          <h1 class="app-title">MLNTOOL</h1>
+          <p class="app-tagline">Smart Student Productivity Suite</p>
+        </div>
+        <div class="preview-actions">
+          <button id="reset-workspace-btn" class="btn btn-secondary btn-sm" type="button" title="Reset entire workspace">New / Reset</button>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle Light/Dark Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- ==================== TAB 0: DASHBOARD OVERVIEW ==================== -->
+        <section id="tab-dashboard" class="tab-panel active" role="tabpanel" aria-labelledby="dashboard">
+          <div class="dash-hero-banner">
+            <img src="hero-3.jpg" alt="" class="hero-slide hero-slide-1" />
+            <img src="hero-2.jpg" alt="" class="hero-slide hero-slide-2" />
+            <img src="hero-1.jpg" alt="" class="hero-slide hero-slide-3" />
+            <div class="dash-hero-overlay">
+              <h2>Welcome to MLNTOOL</h2>
+              <p>Your all-in-one academic productivity, file, and study hub.</p>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="card dash-card">
+              <div class="dash-card-top">
+                <span class="dash-label">Focus &amp; Streak</span>
+                <span class="dash-icon" aria-hidden="true">🔥</span>
+              </div>
+              <div class="dash-value"><span id="dash-streak">0</span> Days • <span id="dash-minutes">0</span> min</div>
+              <p class="card-subtitle">Today's focus minutes &amp; current streak</p>
+              <button type="button" class="btn btn-primary btn-sm dash-jump" data-jump="focus">Open Focus Hub</button>
+            </div>
+
+            <div class="card dash-card">
+              <div class="dash-card-top">
+                <span class="dash-label">Tasks &amp; Deadlines</span>
+                <span class="dash-icon" aria-hidden="true">✅</span>
+              </div>
+              <div class="dash-value"><span id="dash-tasks">0</span> Active</div>
+              <p class="card-subtitle">Pending assignments &amp; study tasks</p>
+              <button type="button" class="btn btn-primary btn-sm dash-jump" data-jump="focus">Manage Tasks</button>
+            </div>
+
+            <div class="card dash-card">
+              <div class="dash-card-top">
+                <span class="dash-label">Citations &amp; Bibliography</span>
+                <span class="dash-icon" aria-hidden="true">📚</span>
+              </div>
+              <div class="dash-value"><span id="dash-citations">0</span> Saved</div>
+              <p class="card-subtitle">Harvard, APA, MLA, Chicago, IEEE, Vancouver</p>
+              <button type="button" class="btn btn-primary btn-sm dash-jump" data-jump="citation">Open Citations</button>
+            </div>
+
+            <div class="card dash-card">
+              <div class="dash-card-top">
+                <span class="dash-label">Quick Tools &amp; Breaks</span>
+                <span class="dash-icon" aria-hidden="true">⚡</span>
+              </div>
+              <p class="card-subtitle" style="margin-bottom: 0.9rem;">Jump straight into client-side utilities:</p>
+              <div class="preview-actions">
+                <button type="button" class="btn btn-secondary btn-sm dash-jump" data-jump="tools">File Tools</button>
+                <button type="button" class="btn btn-secondary btn-sm dash-jump" data-jump="it">TechLab</button>
+                <button type="button" class="btn btn-secondary btn-sm dash-jump" data-jump="games">Break Games</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="dash-footer-note">All data is stored locally in your browser's <code>localStorage</code>. Use <strong>New / Reset</strong> in the header anytime to start fresh.</p>
+        </section>
+
+        <!-- ==================== TAB 1: STUDY FOCUS HUB ==================== -->
+        <section id="tab-focus" class="tab-panel" role="tabpanel" aria-labelledby="focus" hidden>
+          <div class="grid-focus">
+            <!-- Pomodoro Timer Card -->
+            <div class="card timer-card">
+              <div class="card-header">
+                <h2>Timer</h2>
+                <label class="sound-toggle" title="Play subtle chime when timer finishes">
+                  <input type="checkbox" id="sound-enabled" checked />
+                  <span>Sound</span>
+                </label>
+              </div>
+
+              <div class="mode-pills" role="group" aria-label="Timer Modes">
+                <button type="button" class="mode-pill active" data-mode="focus">Focus</button>
+                <button type="button" class="mode-pill" data-mode="short">Short Break</button>
+                <button type="button" class="mode-pill" data-mode="long">Long Break</button>
+              </div>
+
+              <div class="timer-ring-wrap">
+                <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+                  <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+                  <circle class="ring-progress" id="timer-progress-ring" cx="110" cy="110" r="96"></circle>
+                </svg>
+                <div class="timer-display">
+                  <span id="timer-time" class="timer-time">25:00</span>
+                  <span id="timer-mode-label" class="timer-mode-label">Focus Session</span>
+                </div>
+              </div>
+
+              <div class="timer-controls">
+                <button type="button" id="timer-start-pause" class="btn btn-primary">Start</button>
+                <button type="button" id="timer-reset" class="btn btn-secondary">Reset</button>
+              </div>
+
+              <details class="timer-settings">
+                <summary>Customize Durations (min)</summary>
+                <div class="settings-grid">
+                  <label>
+                    <span>Focus</span>
+                    <input type="number" id="dur-focus" min="1" max="120" value="25" />
+                  </label>
+                  <label>
+                    <span>Short</span>
+                    <input type="number" id="dur-short" min="1" max="60" value="5" />
+                  </label>
+                  <label>
+                    <span>Long</span>
+                    <input type="number" id="dur-long" min="1" max="60" value="15" />
+                  </label>
+                </div>
+              </details>
+            </div>
+
+            <!-- Right Column: Streak + Tasks -->
+            <div class="focus-right-col">
+              <!-- Daily Study Streak Card -->
+              <div class="card streak-card">
+                <div class="streak-stat">
+                  <div class="streak-icon" aria-hidden="true">🔥</div>
+                  <div>
+                    <div class="stat-value"><span id="streak-count">0</span> Days</div>
+                    <div class="stat-label">Current Study Streak</div>
+                  </div>
+                </div>
+                <div class="streak-divider"></div>
+                <div class="streak-stat">
+                  <div class="streak-icon" aria-hidden="true">⏱️</div>
+                  <div>
+                    <div class="stat-value"><span id="today-minutes">0</span> min</div>
+                    <div class="stat-label">Focused Today</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Assignment & Task List Card -->
+              <div class="card tasks-card">
+                <div class="card-header">
+                  <h2>Assignments &amp; Tasks</h2>
+                  <div class="preview-actions">
+                    <div class="filter-pills" role="group" aria-label="Filter Tasks">
+                      <button type="button" class="filter-pill active" data-filter="all">All</button>
+                      <button type="button" class="filter-pill" data-filter="active">Active</button>
+                      <button type="button" class="filter-pill" data-filter="completed">Completed</button>
+                    </div>
+                    <button type="button" id="clear-tasks-btn" class="btn btn-secondary btn-sm" title="Clear tasks &amp; reset session">New Session</button>
+                  </div>
+                </div>
+
+                <form id="task-form" class="task-form" novalidate>
+                  <input type="text" id="task-title" placeholder="Add an assignment or study task..." required maxlength="120" aria-label="Task title" />
+                  <input type="date" id="task-due" aria-label="Due date" />
+                  <select id="task-priority" aria-label="Priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+
+                <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+                <div id="task-empty" class="empty-state">
+                  <p>No tasks yet. Add your first assignment above to stay on track!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: CITATION HELPER ==================== -->
+        <section id="tab-citation" class="tab-panel" role="tabpanel" aria-labelledby="citation" hidden>
+          <div class="grid-citation">
+            <!-- Citation Generator Form -->
+            <div class="card citation-form-card">
+              <div class="card-header">
+                <h2>Referencing &amp; Citation Generator</h2>
+                <div class="style-select-wrap">
+                  <label for="cit-style-select" class="sr-only">Referencing Style</label>
+                  <select id="cit-style-select" aria-label="Referencing Style">
+                    <option value="harvard">Harvard</option>
+                    <option value="apa">APA (7th Edition)</option>
+                    <option value="mla">MLA (9th Edition)</option>
+                    <option value="chicago">Chicago (Author-Date)</option>
+                    <option value="ieee">IEEE</option>
+                    <option value="vancouver">Vancouver</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Paste-Any-Link Auto-Generator -->
+              <div class="autofetch-box">
+                <label for="cit-autofetch-input" class="autofetch-label">Paste Any Link, DOI, or ISBN</label>
+                <div class="autofetch-row">
+                  <input type="text" id="cit-autofetch-input" placeholder="https://..., 10.1038/..., or ISBN 9780140328721" aria-label="Paste URL, DOI, or ISBN" />
+                  <button type="button" id="cit-autofetch-btn" class="btn btn-primary btn-sm">Auto-Generate</button>
+                </div>
+                <div id="cit-autofetch-status" class="autofetch-status" hidden></div>
+              </div>
+
+              <div class="source-tabs" role="group" aria-label="Source Type">
+                <button type="button" class="source-btn active" data-source="website">Website</button>
+                <button type="button" class="source-btn" data-source="book">Book</button>
+                <button type="button" class="source-btn" data-source="journal">Journal Article</button>
+              </div>
+
+              <form id="citation-form" class="citation-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="cit-authors">Author(s) <span class="hint">(e.g. Smith, J. or Smith, J. &amp; Doe, A.)</span></label>
+                    <input type="text" id="cit-authors" placeholder="Smith, J." />
+                  </div>
+                  <div class="form-group">
+                    <label for="cit-year">Year <span class="hint">(or n.d.)</span></label>
+                    <input type="text" id="cit-year" placeholder="2025" maxlength="10" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="cit-title">Title of Work / Article / Page</label>
+                  <input type="text" id="cit-title" placeholder="Understanding Academic Productivity" />
+                </div>
+
+                <div class="form-group" id="group-container-name">
+                  <label for="cit-container" id="label-container">Website / Organization Name</label>
+                  <input type="text" id="cit-container" placeholder="University Study Portal" />
+                </div>
+
+                <div class="form-row" id="group-journal-meta" hidden>
+                  <div class="form-group">
+                    <label for="cit-volume">Volume</label>
+                    <input type="text" id="cit-volume" placeholder="12" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cit-issue">Issue</label>
+                    <input type="text" id="cit-issue" placeholder="3" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cit-pages">Pages</label>
+                    <input type="text" id="cit-pages" placeholder="45-62" />
+                  </div>
+                </div>
+
+                <div class="form-row" id="group-url-access">
+                  <div class="form-group">
+                    <label for="cit-url" id="label-url">URL / DOI</label>
+                    <input type="text" id="cit-url" placeholder="https://example.edu/article" />
+                  </div>
+                  <div class="form-group" id="group-access-date">
+                    <label for="cit-access">Access Date</label>
+                    <input type="date" id="cit-access" />
+                  </div>
+                </div>
+              </form>
+
+              <!-- Live Preview -->
+              <div class="citation-preview-box">
+                <div class="preview-header">
+                  <span>Reference List Entry</span>
+                  <div class="preview-actions">
+                    <button type="button" id="clear-citation-form-btn" class="btn btn-secondary btn-sm">Clear Form</button>
+                    <button type="button" id="copy-citation-btn" class="btn btn-secondary btn-sm">Copy Citation</button>
+                    <button type="button" id="save-citation-btn" class="btn btn-primary btn-sm">Save to Bibliography</button>
+                  </div>
+                </div>
+                <div id="citation-preview" class="citation-preview" aria-live="polite">
+                  <span class="placeholder-text">Start typing or paste a link above to see your formatted citation...</span>
+                </div>
+                <div id="intext-preview-wrap" class="intext-preview-wrap" hidden>
+                  <span class="intext-label">In-Text Citation:</span>
+                  <code id="intext-preview" class="intext-code"></code>
+                </div>
+              </div>
+            </div>
+
+            <!-- Saved Reference List -->
+            <div class="card saved-citations-card">
+              <div class="card-header">
+                <h2>Bibliography</h2>
+                <div class="preview-actions">
+                  <button type="button" id="copy-all-citations-btn" class="btn btn-secondary btn-sm">Copy All References</button>
+                  <button type="button" id="clear-citations-btn" class="btn btn-secondary btn-sm">Clear</button>
+                </div>
+              </div>
+
+              <ul id="saved-citations-list" class="saved-citations-list" aria-live="polite"></ul>
+
+              <div id="citations-empty" class="empty-state">
+                <p>No saved references yet. Format a citation and click <strong>Save to Bibliography</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: FILE & STUDY TOOLS ==================== -->
+        <section id="tab-tools" class="tab-panel" role="tabpanel" aria-labelledby="tools" hidden>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Essential Student File &amp; Study Tools</h2>
+                <p class="card-subtitle">100% client-side processing — your files never leave your browser.</p>
+              </div>
+              <div class="subtab-pills" role="tablist" aria-label="File Tools">
+                <button type="button" class="subtab-btn active" data-subtab="docx-pdf">Word / Text to PDF</button>
+                <button type="button" class="subtab-btn" data-subtab="pdf-pptx">PDF to Slides (.pptx)</button>
+                <button type="button" class="subtab-btn" data-subtab="word-summary">Word Count &amp; Summary</button>
+              </div>
+            </div>
+
+            <!-- Sub-tab 1: Word (.docx) / Text to PDF -->
+            <div id="subtab-docx-pdf" class="subtab-panel active">
+              <div class="tool-upload-row">
+                <label class="file-drop-label" for="docx-file-input">
+                  <span>Upload <strong>.docx</strong> file (max 10 MB)</span>
+                  <input type="file" id="docx-file-input" accept=".docx" />
+                </label>
+                <button type="button" id="export-pdf-btn" class="btn btn-primary">Export as PDF</button>
+                <button type="button" id="clear-docx-btn" class="btn btn-secondary">Clear / New</button>
+              </div>
+              <div class="form-group">
+                <label for="docx-text-preview">Document Content / Notes (Editable)</label>
+                <textarea id="docx-text-preview" rows="10" placeholder="Upload a .docx file above or paste/type your assignment notes here..."></textarea>
+              </div>
+            </div>
+
+            <!-- Sub-tab 2: PDF to Slides (.pptx) & Text Extractor -->
+            <div id="subtab-pdf-pptx" class="subtab-panel" hidden>
+              <p class="tool-note">Note: Client-side conversion extracts page text/visuals into editable slides rather than replicating complex PDF typography 1:1.</p>
+              <div class="tool-upload-row">
+                <label class="file-drop-label" for="pdf-file-input">
+                  <span>Upload <strong>.pdf</strong> file (max 15 MB)</span>
+                  <input type="file" id="pdf-file-input" accept=".pdf,application/pdf" />
+                </label>
+                <button type="button" id="export-pptx-btn" class="btn btn-primary" disabled>Download .pptx Slides</button>
+                <button type="button" id="clear-pdf-btn" class="btn btn-secondary">Clear / New</button>
+              </div>
+              <div id="pdf-progress" class="tool-progress" hidden></div>
+              <div class="form-group">
+                <label for="pdf-extracted-text">Extracted PDF Text Preview</label>
+                <textarea id="pdf-extracted-text" rows="9" placeholder="Upload a PDF to extract its text and convert pages into PowerPoint slides..." readonly></textarea>
+              </div>
+            </div>
+
+            <!-- Sub-tab 3: Word Count, Reading Time & Study Summary Helper -->
+            <div id="subtab-word-summary" class="subtab-panel" hidden>
+              <div class="stats-bar">
+                <div class="stat-chip"><strong id="wc-words">0</strong><span>Words</span></div>
+                <div class="stat-chip"><strong id="wc-chars">0</strong><span>Characters</span></div>
+                <div class="stat-chip"><strong id="wc-read">0 min</strong><span>Reading Time</span></div>
+                <div class="stat-chip"><strong id="wc-speak">0 min</strong><span>Speaking Time</span></div>
+              </div>
+              <div class="form-group">
+                <label for="summary-input">Paste Essay, Report, or Lecture Notes</label>
+                <textarea id="summary-input" rows="8" placeholder="Paste your text here to see live word count, reading time, and key revision points..."></textarea>
+              </div>
+              <div class="preview-actions">
+                <button type="button" id="generate-summary-btn" class="btn btn-primary btn-sm">Extract Key Revision Points</button>
+                <button type="button" id="clear-summary-btn" class="btn btn-secondary btn-sm">Clear / New</button>
+              </div>
+              <div id="summary-output-box" class="summary-output-box" hidden>
+                <h3>Key Revision Points</h3>
+                <ul id="summary-bullets" class="summary-bullets"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: STUDY BREAK MINI-GAMES ==================== -->
+        <section id="tab-games" class="tab-panel" role="tabpanel" aria-labelledby="games" hidden>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Study Break Mini-Games</h2>
+                <p class="card-subtitle">Keep sessions short — recharge your focus during study breaks!</p>
+              </div>
+              <div class="preview-actions">
+                <div class="subtab-pills" role="tablist" aria-label="Break Games">
+                  <button type="button" class="subtab-btn active" data-gametab="memory">Memory Match</button>
+                  <button type="button" class="subtab-btn" data-gametab="math">Math Sprint</button>
+                </div>
+                <button type="button" id="reset-highscores-btn" class="btn btn-secondary btn-sm">Reset High Scores</button>
+              </div>
+            </div>
+
+            <!-- Game 1: Memory Match -->
+            <div id="gametab-memory" class="gametab-panel active">
+              <div class="game-hud">
+                <span>Moves: <strong id="mem-moves">0</strong></span>
+                <span>Time: <strong id="mem-time">0s</strong></span>
+                <span>Best: <strong id="mem-best">—</strong></span>
+                <button type="button" id="mem-restart-btn" class="btn btn-primary btn-sm">Restart Round</button>
+              </div>
+              <div id="mem-grid" class="mem-grid"></div>
+            </div>
+
+            <!-- Game 2: Quick Math Sprint -->
+            <div id="gametab-math" class="gametab-panel" hidden>
+              <div class="game-hud">
+                <span>Time: <strong id="math-time">30s</strong></span>
+                <span>Score: <strong id="math-score">0</strong></span>
+                <span>Streak: <strong id="math-streak">0</strong></span>
+                <span>Best: <strong id="math-best">0</strong></span>
+                <button type="button" id="math-start-btn" class="btn btn-primary btn-sm">Start / Restart</button>
+              </div>
+              <div class="math-arena">
+                <div id="math-question" class="math-question">Click Start to begin!</div>
+                <form id="math-form" class="math-form">
+                  <input type="number" id="math-answer" placeholder="Answer..." disabled autocomplete="off" />
+                  <button type="submit" class="btn btn-primary" disabled id="math-submit-btn">Submit</button>
+                </form>
+              </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: IT & DEVELOPER QUICK UTILITIES ==================== -->
+        <section id="tab-it" class="tab-panel" role="tabpanel" aria-labelledby="it" hidden>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>TechLab</h2>
+                <p class="card-subtitle">Fast client-side tools for coursework, labs, and exam prep.</p>
+              </div>
+              <div class="subtab-pills" role="tablist" aria-label="IT Tools">
+                <button type="button" class="subtab-btn active" data-ittab="json">JSON Formatter</button>
+                <button type="button" class="subtab-btn" data-ittab="encode">Base64 &amp; URL</button>
+                <button type="button" class="subtab-btn" data-ittab="bigo">Big-O Cheat Sheet</button>
+              </div>
+            </div>
+
+            <!-- Sub-tab 1: JSON Formatter & Validator -->
+            <div id="ittab-json" class="ittab-panel active">
+              <div class="tool-upload-row">
+                <div class="preview-actions">
+                  <button type="button" id="json-pretty-btn" class="btn btn-primary btn-sm">Prettify (2-Space)</button>
+                  <button type="button" id="json-minify-btn" class="btn btn-secondary btn-sm">Minify</button>
+                  <button type="button" id="json-copy-btn" class="btn btn-secondary btn-sm">Copy</button>
+                  <button type="button" id="json-clear-btn" class="btn btn-secondary btn-sm">Clear</button>
+                </div>
+                <span id="json-status" class="autofetch-status" hidden></span>
+              </div>
+              <div class="form-group">
+                <label for="json-input">JSON Input / Output</label>
+                <textarea id="json-input" rows="10" placeholder='{"name": "MLNTOOL", "ready": true}' spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <!-- Sub-tab 2: Base64 & URL Encoder / Decoder -->
+            <div id="ittab-encode" class="ittab-panel" hidden>
+              <div class="form-group">
+                <label for="enc-input">Input Text</label>
+                <textarea id="enc-input" rows="4" placeholder="Enter text, JSON, or URL to encode/decode..." spellcheck="false"></textarea>
+              </div>
+              <div class="preview-actions" style="margin-bottom: 1rem;">
+                <button type="button" id="b64-enc-btn" class="btn btn-primary btn-sm">Base64 Encode</button>
+                <button type="button" id="b64-dec-btn" class="btn btn-secondary btn-sm">Base64 Decode</button>
+                <button type="button" id="url-enc-btn" class="btn btn-primary btn-sm">URL Encode</button>
+                <button type="button" id="url-dec-btn" class="btn btn-secondary btn-sm">URL Decode</button>
+                <button type="button" id="enc-copy-btn" class="btn btn-secondary btn-sm">Copy Output</button>
+                <button type="button" id="enc-clear-btn" class="btn btn-secondary btn-sm">Clear</button>
+              </div>
+              <div class="form-group">
+                <label for="enc-output">Output</label>
+                <textarea id="enc-output" rows="4" readonly placeholder="Result will appear here..." spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <!-- Sub-tab 3: Big-O & Data Structures Cheat Sheet -->
+            <div id="ittab-bigo" class="ittab-panel" hidden>
+              <div class="tool-upload-row">
+                <input type="text" id="bigo-search" placeholder="Filter by algorithm or data structure (e.g. Hash, Sort, Search)..." style="max-width: 420px;" />
+                <button type="button" id="bigo-reset-btn" class="btn btn-secondary btn-sm">Reset Filter</button>
+              </div>
+              <div class="table-responsive">
+                <table class="gpa-table">
+                  <thead>
+                    <tr>
+                      <th>Structure / Algorithm</th>
+                      <th>Average Time</th>
+                      <th>Worst Time</th>
+                      <th>Space</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bigo-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Lightweight Client-Side Libraries (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
